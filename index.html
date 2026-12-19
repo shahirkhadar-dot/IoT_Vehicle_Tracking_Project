@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IoT Vehicle Tracking & Theft Prevention</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><div class="eyebrow">INTERNET OF THINGS · PROJECT DEMO</div><h1>Vehicle Tracking & Theft Prevention</h1><p>Monitor vehicle movement, location and security status.</p></div><span class="pill"><i></i> SYSTEM ONLINE</span></header>
+<main>
+<section class="stats">
+<article class="stat"><span>VEHICLE STATUS</span><strong id="vehicleStatus">Parked</strong><small>Simulated telemetry</small></article>
+<article class="stat"><span>SPEED</span><strong><b id="speed">0</b> <em>km/h</em></strong><small>GPS speed</small></article>
+<article class="stat"><span>SECURITY MODE</span><strong id="lockStatus">LOCKED</strong><small>Virtual control only</small></article>
+<article class="stat"><span>GEOFENCE</span><strong id="geoStatus">SAFE</strong><small id="geoSub">Inside safe zone</small></article>
+</section>
+<section class="layout">
+<div class="panel map-panel"><div class="panel-head"><div><h2>Vehicle location</h2><p>Demo coordinates update automatically</p></div><span class="tag">GPS SIMULATION</span></div>
+<div class="map" id="map"><div class="map-grid"></div><div class="road road-a"></div><div class="road road-b"></div><div class="road road-c"></div><div class="zone"></div><div class="pin" id="pin">⌖</div><div class="map-label">SAFE ZONE</div><div class="map-foot">Illustrative map · not a live map</div></div>
+<div class="coords"><div><span>LATITUDE</span><b id="lat">12.971600</b></div><div><span>LONGITUDE</span><b id="lon">77.594600</b></div><div><span>LAST UPDATE</span><b id="updated">--:--:--</b></div></div>
+</div>
+<div class="panel control-panel"><div class="panel-head"><div><h2>Security controls</h2><p>Use virtual controls for demonstration</p></div></div>
+<div class="control-box"><div class="control-icon">⌑</div><div><b>Virtual vehicle lock</b><p id="lockMessage">Vehicle security is enabled.</p></div><button id="lockBtn" class="primary">UNLOCK</button></div>
+<div class="control-box"><div class="control-icon">◎</div><div><b>Geofence monitoring</b><p>Alert when demo vehicle leaves the safe zone.</p></div><label class="switch"><input id="geoToggle" type="checkbox" checked><span></span></label></div>
+<div class="control-box"><div class="control-icon">➤</div><div><b>Movement simulation</b><p>Move the demo vehicle along a sample route.</p></div><button id="moveBtn" class="secondary">START</button></div>
+<div class="notice">Demo only: this dashboard does not connect to or control a real vehicle, engine, relay or ignition.</div>
+</div>
+</section>
+<section class="lower">
+<div class="panel"><div class="panel-head"><div><h2>Tracking history</h2><p>Recent simulated GPS readings</p></div><button class="text-btn" id="clearBtn">CLEAR</button></div><div class="table-wrap"><table><thead><tr><th>TIME</th><th>LATITUDE</th><th>LONGITUDE</th><th>SPEED</th><th>STATUS</th></tr></thead><tbody id="history"><tr><td colspan="5" class="empty">Waiting for telemetry…</td></tr></tbody></table></div></div>
+<div class="panel alerts"><div class="panel-head"><div><h2>Security alerts</h2><p>System notifications</p></div><span class="count" id="alertCount">0</span></div><div id="alertList" class="alert-list"><div class="empty">No alerts. System is monitoring.</div></div></div>
+</section>
+<footer>IoT Vehicle Tracking & Theft Prevention System <span>Student project demonstration</span></footer>
+</main><script src="app.js"></script></body></html>
